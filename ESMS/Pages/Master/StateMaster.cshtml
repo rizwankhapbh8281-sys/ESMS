@@ -1,0 +1,189 @@
+﻿@page "/State/{id?}"  
+@model ESMS.Pages.Master.StateMasterModel
+@{
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="/bootcatch-sidebar-master/css/bootstrap.min.css" rel="stylesheet" />
+<script src="/bootcatch-sidebar-master/js/jquery.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/css/PageStyle.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.1.5/css/dataTables.dataTables.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.dataTables.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.1.2/css/buttons.dataTables.css">
+
+<style>
+    #example thead tr {
+        background: linear-gradient(#62cff4, #2c67f2) !important;
+        color: white;
+    }
+
+    select.form-control:not([size]):not([multiple]) {
+        height: calc(3.25rem + 2px);
+    }
+</style>
+<div class="">
+    <div class=" main w-100">
+
+        <div class="card  shadow-sm ">
+            <div class="card-header">   <h5 class="text-white">State Master</h5></div>
+           @*  @if (Model.Permission.IsCreated || Model.Permission.IsEdit)
+            { *@
+
+                <form action="" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                    <div class="card-body ">
+                        <div class="form-group row mt-2">
+                            <label for="Country" class="col-sm-1 col-form-label"> Country</label>
+                            <div class="col-sm-3">
+                                <input type="hidden" asp-for="state.state_id" />
+                                <input type="hidden" asp-for="state.created_by" />
+                                <input type="hidden" asp-for="state.created_date" />
+                                
+                                <select class="select2 " aria-label="Default select example" asp-for="state.country_id">
+
+                                    <option value="">--Select--</option>
+                                    @foreach (var item in Model.countries)
+                                    {
+                                        <option value="@item.country_id">@item.country_name</option>
+                                    }
+
+                                </select>
+                                <span class="text-danger" asp-validation-for="state.country_id"></span>
+                            </div>
+
+                            <label for="State" class="col-sm-1 col-form-label">Name</label>
+                            <div class="col-sm-3">
+                                <input type="text" class="form-control" id="txtStateName" placeholder="Name" asp-for="state.state_name">
+                                <span class="text-danger" asp-validation-for="state.state_name"></span>
+                            </div>
+                            <div class="col-sm-1 d-flex flex-wrap justify-content-start align-items-center gap-5">
+
+                                <input type="submit" value="@Model.value" class="btn btn-success flex-grow-1">
+                            </div>
+                            <div class="col-sm-1 d-flex flex-wrap justify-content-start align-items-center ">
+                                <input type="reset" value="Cancel" class="btn btn-danger flex-grow-1">
+                            </div>
+                        </div>
+
+
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+    <div class="sec2 w-100">
+        <div class="card shadow-sm ">
+
+            <div class="card-body">
+                <h6>State Master List</h6>
+               <table id="example" class="display responsive nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="text-left">#</th>
+                            <th scope="col">State Name</th>
+                            <th scope="col">Country Name</th>
+                            <th scope="col">Action</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int srno = 1;
+                        }
+                        @foreach (var item in Model.states)
+                        {
+                            <tr>
+                                <td scope="row" class="text-left">@srno</td>
+                                <td>@item.state_name</td>
+                                <td>@item.CountryMaster.country_name</td>
+
+                                <td>
+                                   @*  @if (Model.Permission.IsEdit)
+                                    {
+
+                                        <a href="/State/@item.state_id" class="fas fa-edit text-success"></a>
+                                    }
+                                    @if (Model.Permission.IsDeleted)
+                                    { *@
+                                    <a href="/State/@item.state_id" class="fas fa-edit text-success"></a>
+
+                                        <a class="fas fa-trash text-danger" asp-page="State" asp-page-handler="Delete"
+                                   asp-route-Id="@item.state_id" data-bs-toggle="modal" data-bs-target="#deleteModal" onclick="DisplayConfirmDeleteModal(@item.state_id)"></a>
+                                    
+                                </td>
+
+                            </tr>
+                            srno = srno + 1;
+                        }
+
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Delete</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Do You really want to Delete??
+            </div>
+            <div class="modal-footer">
+                <form method="Post" asp-page-handler="Delete">
+                    <input type="hidden" id="idtoDelete" asp-for="@Model.Id" class="form-control" />
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    @*<a id="deletes" class="fa fa-trash-o fs-4 text-danger" asp-page="Country" asp-page-handler="Delete"
+                    asp-route-Id="" ></a>*@
+                    <button asp-page-handler="Delete" class="btn btn-danger  db">Delete</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    }
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdn.datatables.net/2.1.5/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.1.2/js/dataTables.buttons.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.1.2/js/buttons.dataTables.js"></script>
+<script>
+    new DataTable('#example', {
+        ordering: false,
+        pageLength: 10,
+        paging: true,
+        lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+
+    });
+    $(document).ready(function () {
+
+
+        $(".select2").select2();
+
+
+    });
+    function DisplayConfirmDeleteModal(Id) {
+
+        $("#idtoDelete").val(Id);
+
+
+    }
+</script>
+<script>
+    $(document).ready(function () {
+
+        Userprivillage('@Model.userId', @Model.submenuId);
+    });
+</script>
+

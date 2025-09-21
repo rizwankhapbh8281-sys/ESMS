@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] ESMS || Home</title>
+
+    <!-- Bootstrap v5.1.0 + FontAwesome -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ESMS.styles.css" asp-append-version="true" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fbfbfb;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            padding: 58px 0 0;
+            width: 15%;
+            background-color: #dbebf8;
+            z-index: 600;
+            overflow: hidden;
+        }
+
+            .sidebar a {
+                color: rgb(54, 51, 51);
+                text-decoration: none;
+                padding: 10px 20px;
+                font-size: 15px;
+                display: block;
+            }
+
+                .sidebar a:hover {
+                    background-color: #a5cdf5;
+                    border-radius: 10px;
+                }
+
+        .navbar {
+            z-index: 1000;
+            background-color: rgb(156, 202, 202);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <!-- Sidebar Toggle -->
+            <button class="btn btn-lg ms-5"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#sidebarMenu"
+                    aria-expanded="true"
+                    aria-controls="sidebarMenu">
+                <i class="fas fa-bars" style="font-size: 125%;"></i>
+            </button>
+
+            <ul class="navbar-nav ms-auto me-3">
+                <!-- Notifications -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell" style="font-size: 150%;"></i>
+                        <span class="position-absolute top-10 start-50 translate-middle badge rounded-pill bg-danger">3</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Notification 1</a></li>
+                        <li><a class="dropdown-item" href="#">Notification 2</a></li>
+                        <li><a class="dropdown-item" href="#">Notification 3</a></li>
+                    </ul>
+                </li>
+
+                <!-- Profile Menu -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fa-regular fa-id-card" style="font-size: 150%;"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li> <partial name="_LoginPartial" /></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Top Navbar -->
+    <!-- Sidebar -->
+    <div id="sidebarMenu" class="collapse collapse-horizontal show">
+        <nav class="sidebar mt-4">
+            <ul class="nav flex-column">
+                <!-- Dashboard -->
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="" asp-page="/Index">
+                        <i class="fas fa-home me-2" style="font-size: 125%;"></i>Dashboard
+                    </a>
+                </li>
+
+                <!-- Masters -->
+
+                <li class="nav-item">
+                    <div class="nav-link dropdown-toggle w-100 text-start border-0 bg-transparent"
+                         data-bs-toggle="collapse"
+                         data-bs-target="#mastersMenu"
+                         aria-expanded="false"
+                         aria-controls="mastersMenu">
+                        <i class="fas fa-cogs me-2" style="font-size: 125%;"></i>
+                        <span class="text-dark">Masters</span>
+                    </div>
+
+
+
+                    <ul class="collapse ps-4 nav flex-column" id="mastersMenu">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/UserMaster">User Master</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/OtherMasters">Other Masters</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Reports -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-chart-bar me-2" style="font-size: 125%;"></i>Reports
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <!-- Sidebar -->
+    <!-- Main Content -->
+    <main id="mainContent" style="margin-top: 5%; margin-left: 15%;">
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - ESMS - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        const sidebar = document.getElementById("sidebarMenu");
+        const mainContent = document.getElementById("mainContent");
+
+        sidebar.addEventListener("shown.bs.collapse", (e) => {
+            if (e.target.id === "sidebarMenu") {
+                mainContent.style.marginLeft = "15%";
+            }
+        });
+
+        sidebar.addEventListener("hidden.bs.collapse", (e) => {
+            if (e.target.id === "sidebarMenu") {
+                mainContent.style.marginLeft = "0%";
+            }
+        });
+    </script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

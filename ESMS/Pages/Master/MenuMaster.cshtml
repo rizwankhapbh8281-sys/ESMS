@@ -1,0 +1,136 @@
+﻿@page "/Menu/{id?}"
+@model ESMS.Pages.Master.MenuMasterModel
+@{
+}
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="/bootcatch-sidebar-master/css/bootstrap.min.css" rel="stylesheet" />
+<script src="/bootcatch-sidebar-master/js/jquery.min.js"></script>
+<link rel="stylesheet" type="text/css" href="~/css/PageStyle.css">
+
+<div class="section">
+    
+        <form action="" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class=" main w-100">
+                
+                <div class="card shadow-sm ">
+                    <div class="card-header"><h6 class="text-white">Menu Master</h6></div>
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <label for="" class="col-sm-1 col-form-label">Menu Name</label>
+                            <div class="col-sm-4">
+                                <input type="hidden" asp-for="Menu.Menu_Id" />
+                                <input type="hidden" asp-for="Menu.created_by" />
+                                <input type="hidden" asp-for="Menu.created_date" />
+                                <input type="text" class="form-control" id="txtName" placeholder="Name" asp-for="Menu.Menu_Name">
+                                <span class="text-danger" asp-validation-for="Menu.Menu_Name"></span>
+                            </div>
+                            <div class="col-sm-1 d-flex flex-wrap justify-content-start align-items-center gap-5">
+
+                                <input type="submit" value="@Model.value" class="btn btn-success flex-grow-1">
+                            </div>
+                            <div class="col-sm-1 d-flex flex-wrap justify-content-start align-items-center ">
+                                <input type="reset" value="Cancel" class="btn btn-danger flex-grow-1">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+    
+    <div class="sec2 w-100">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+                <h6>Menu Master List</h6>
+                <table class="table" id="dtdata">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Menu Name</th>
+                          
+                                <th scope="col">Action</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{
+                            int srno = 1;
+                        }
+                        @foreach (var item in Model.MenuList)
+                        {
+                            <tr>
+                                <td>@srno</td>
+                                <td>@item.Menu_Name</td>
+                                <td>
+                                    
+                                    
+                                        <a href="/Menu/@item.Menu_Id" class="fas fa-edit text-success"></a>
+                               
+                                   
+                                        <a class="fas fa-trash text-danger" asp-page="Country" asp-page-handler="Delete"
+                                   asp-route-Id="@item.Menu_Id" data-bs-toggle="modal" data-bs-target="#deleteModal" onclick="DisplayConfirmDeleteModal(@item.Menu_Id)"></a>
+                                    
+                                </td>
+
+                            </tr>
+                            srno = srno + 1;
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Delete</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Do You really want to Delete??
+            </div>
+            <div class="modal-footer">
+                <form method="Post" asp-page-handler="Delete">
+                    <input type="hidden" id="idtoDelete" asp-for="@Model.Id" class="form-control" />
+
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a id="deletes" class="fa fa-trash-o fs-4 text-danger" asp-page="Menu" asp-page-handler="Delete"
+                    asp-route-Id="" ></a>
+                    <button asp-page-handler="Delete" class="btn btn-danger  db">Delete</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<script>
+
+    function DisplayConfirmDeleteModal(Id) {
+
+        $("#idtoDelete").val(Id);
+
+
+    }
+</script>
+@* <script>
+    $(document).ready(function () {
+
+        Userprivillage('@Model.userId', @Model.submenuId);
+    });
+</script> *@
